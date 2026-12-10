@@ -1,0 +1,52 @@
+{
+  "name": "SubWatch",
+  "shortName": "SubWatch",
+  "tagline": "Local subscription manager with renewal reminders",
+  "description": "Track your subscriptions in a local table, rate each one's value with your own key, and export renewal reminders as ICS. See your annual subscription cost at a glance. No bank connection, no servers, no accounts, no telemetry.",
+  "theme": "#a21caf",
+  "category": "Finance",
+  "price": "14",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "sub",
+  "free": { "text": "Up to 10 subscriptions + manual entries", "aiLimit": "up to 20 AI value ratings per month" },
+  "pro": { "text": "Everything in Free, no monthly limits", "price": "$14 once" },
+  "features": [
+    "Subscription table: name, amount, cycle, next renewal, category",
+    "Monthly and annual cost at a glance",
+    "AI value rating from your own key (keep, review, cancel)",
+    "ICS renewal reminders for your calendar",
+    "CSV export of the subscription list",
+    "No bank connection — you enter your own data"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "Local by default (IndexedDB)" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
+    { "label": "Export", "value": "CSV + ICS reminders" },
+    { "label": "Price", "value": "$14 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "SubWatch vs subscription apps",
+    "headers": ["SubWatch", "Subscription apps"],
+    "rows": [
+      ["$14 once", "$5+/month (typical)"],
+      ["Enter your own data, local", "Connects to your bank"],
+      ["Renewal reminders to any calendar", "In-app reminders only"]
+    ]
+  },
+  "faq": [
+    { "q": "Does it connect to my bank?", "a": "No. v1 works from data you enter yourself. That is a privacy win: we never ask for bank access." },
+    { "q": "Where is my subscription list stored?", "a": "On your device in IndexedDB. Nothing is uploaded to us; AI sends only the current subscription from your browser to your provider." },
+    { "q": "Does it use AI?", "a": "Optionally — value ratings with your own Gemini key. Requests go directly from your browser to Google; we are not in the middle." },
+    { "q": "What does Pro cost?", "a": "$14 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + local subscription table + BYOK value rating + ICS renewal reminders, without any bank connection.",
+  "keywords": ["subscription", "renewal", "reminder", "cancel", "unused", "spending", "budget", "finance", "local", "privacy"],
+  "jsonldType": "SoftwareApplication",
+  "social": "SubWatch: local subscription manager with renewal reminders, $14 once, no bank connection.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": [
+    { "name": "ReceiptSnap (expense receipts)", "url": "", "note": "link added at release" }
+  ]
+}
