@@ -64,7 +64,7 @@ export function makeSubWatch(config, ctx) {
     const rows = await list();
     const row = rows.find((r) => r.id === id);
     if (!row) return { ok: false, error: 'Subscription not found.' };
-    await ctx.db.put('subscriptions', Object.assign({}, row, patch, { updatedAt: nowIso() }));
+    await ctx.db.update('subscriptions', id, Object.assign({}, patch, { updatedAt: nowIso() }));
     return { ok: true };
   }
 
