@@ -1,6 +1,15 @@
 {
   "name": "SubWatch",
-  "modules": ["db", "csv-export", "stats", "gemini-extract", "settings", "limit", "subwatch"],
+  "modules": [
+    "pro",
+    "db",
+    "csv-export",
+    "stats",
+    "gemini-extract",
+    "settings",
+    "limit",
+    "subwatch"
+  ],
   "primaryTab": "subwatch",
   "modulesCfg": {
     "db": {
@@ -12,8 +21,14 @@
           "keyPath": "id",
           "autoIncrement": true,
           "indexes": [
-            { "name": "name", "keyPath": "name" },
-            { "name": "createdAt", "keyPath": "createdAt" }
+            {
+              "name": "name",
+              "keyPath": "name"
+            },
+            {
+              "name": "createdAt",
+              "keyPath": "createdAt"
+            }
           ]
         }
       ]
@@ -21,13 +36,42 @@
     "stats": {
       "source": "subscriptions",
       "metrics": [
-        { "key": "count", "label": "Subscriptions", "op": "count" },
-        { "key": "monthly", "label": "Monthly total", "op": "sum", "field": "amount" }
+        {
+          "key": "count",
+          "label": "Subscriptions",
+          "op": "count"
+        },
+        {
+          "key": "monthly",
+          "label": "Monthly total",
+          "op": "sum",
+          "field": "amount"
+        }
       ],
-      "table": { "title": "By category", "columns": ["Category", "Subscriptions", "Amount"], "rows": "cat", "groupBy": "category", "sumField": "amount" }
+      "table": {
+        "title": "By category",
+        "columns": [
+          "Category",
+          "Subscriptions",
+          "Amount"
+        ],
+        "rows": "cat",
+        "groupBy": "category",
+        "sumField": "amount"
+      }
     },
     "csv-export": {
-      "columns": ["name", "amount", "currency", "cycle", "nextRenew", "category", "rating", "note", "createdAt"],
+      "columns": [
+        "name",
+        "amount",
+        "currency",
+        "cycle",
+        "nextRenew",
+        "category",
+        "rating",
+        "note",
+        "createdAt"
+      ],
       "source": "subscriptions",
       "fileName": "subwatch-subscriptions.csv",
       "jsonFileName": "subwatch-subscriptions.json"
@@ -35,21 +79,44 @@
     "settings": {
       "storageKey": "subwatch_ai_key",
       "providers": [
-        { "id": "gemini", "label": "Gemini", "supported": true },
-        { "id": "openai", "label": "OpenAI", "supported": false },
-        { "id": "anthropic", "label": "Anthropic", "supported": false }
+        {
+          "id": "gemini",
+          "label": "Gemini",
+          "supported": true
+        },
+        {
+          "id": "openai",
+          "label": "OpenAI",
+          "supported": false
+        },
+        {
+          "id": "anthropic",
+          "label": "Anthropic",
+          "supported": false
+        }
       ]
     },
-    "limit": { "prefix": "subwatch_ai_", "max": 20 }
+    "limit": {
+      "prefix": "subwatch_ai_",
+      "max": 20
+    }
   },
   "ai": {
     "prompt": "You are a subscription value advisor. Given a subscription (name, amount, cycle, category, note), rate whether the user should keep it. Respond with JSON only: {\"rating\": \"keep|review|cancel\", \"reason\": \"one line\"}. JSON only.",
-    "required": ["rating"],
-    "mock": { "rating": "keep", "reason": "Used regularly; good value for the price." }
+    "required": [
+      "rating"
+    ],
+    "mock": {
+      "rating": "keep",
+      "reason": "Used regularly; good value for the price."
+    }
   },
   "about": {
     "name": "SubWatch",
     "body": "<p>SubWatch is a local subscription manager for households and small businesses. Keep a table of your subscriptions, see the monthly and annual cost, rate each one's value with your own key, and export renewal reminders to any calendar. No bank connection, no servers, no accounts, no telemetry — your subscription list stays on your device.</p><h3>AI</h3><p>Value ratings use a bring-your-own-key model: requests go directly from your browser to Gemini. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan allows up to 10 subscriptions and 20 AI value ratings per month (soft limit). Pro removes the limits.</p><h3>Scope</h3><p>v1 works from data you enter yourself. It does not connect to your bank or fetch transactions.</p>"
   },
-  "vendorFsrs": false
+  "vendorFsrs": false,
+  "buyoutLink": "https://snapmark-t3-checkout.pages.dev/?priceId=pri_01m9h8nvekcf9djh0by8xjtp6h",
+  "proKey": "subwatch",
+  "proPrice": "$14"
 }
